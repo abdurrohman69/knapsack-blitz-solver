@@ -172,15 +172,16 @@ def _reduce_val(items, W):
     return out
 
 
-def solve_case(items, W):
+def solve_case(items, W, tw=None, tv=None):
     n = len(items)
     if n == 0:
         return 0
-    tw = 0
-    tv = 0
-    for w, v in items:
-        tw += w
-        tv += v
+    if tw is None or tv is None:
+        tw = 0
+        tv = 0
+        for w, v in items:
+            tw += w
+            tv += v
     if tw <= W:
         return tv
     s_cap = 16
@@ -238,7 +239,9 @@ def solve(data):
             out.append(sum(vs))
             continue
         items = [(w, v) for w, v in zip(ws, vs) if w <= W and v]
-        out.append(solve_case(items, W))
+        tw = sum(w for w, _ in items)
+        tv = sum(v for _, v in items)
+        out.append(solve_case(items, W, tw, tv))
     return out
 
 
